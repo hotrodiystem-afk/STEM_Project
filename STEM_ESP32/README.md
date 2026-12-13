@@ -3,6 +3,7 @@
 Bộ thực hành trên ESP32 DevKit 30 chân với bốn nút nhấn, biến trở, ba LED, còi, OLED, servo SG90 và cảm biến DHT11.
 
 - [Hướng dẫn sử dụng 2 trang](Huong_dan_su_dung_bo_STEM_ESP32.pdf) gồm cách sử dụng, sơ đồ khối và sơ đồ GPIO.
+- [Card hướng dẫn nhanh một mặt](Card_huong_dan_nhanh_STEM_ESP32.pdf) để in kèm sản phẩm.
 - [Mã nguồn Arduino](ESP32_PCB_Buttons/ESP32_PCB_Buttons.ino) dành cho PCB trong tài liệu.
 
 ## Nạp bằng Arduino IDE
