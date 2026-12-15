@@ -1,14 +1,32 @@
 # Điều khiển quạt DC bằng rơ-le 5 V
 
-Bài thực hành dùng **BUTTON 1** trên bo DIY STEM để bật hoặc tắt một quạt DC hai dây qua kênh 1 của module rơ-le 4 kênh 5 V. Quạt mặc định tắt khi cấp nguồn.
+Dùng **BUTTON 1** trên bo DIY STEM để bật hoặc tắt quạt DC hai dây qua **kênh 1 (K1)** của module rơ-le 4 kênh 5 V. Mỗi lần nhấn nút đổi trạng thái một lần. Chương trình đặt K1 ở trạng thái nhả khi khởi tạo.
 
-- [Mã Arduino](Relay_Quat_DC.ino)
+## 1. Đấu bo STEM với module rơ-le
 
-## Thử từng bước
+Ngắt nguồn và tháo jumper **JD-VCC/VCC** trên module trước khi đấu. Cách đấu này dùng module có ngõ **IN1 kích mức LOW với nguồn logic 3,3 V**.
 
-1. Nối **GPIO23 qua điện trở 1 kΩ vào B của NPN**, C đến **IN1**, E xuống GND và mắc điện trở **10 kΩ từ B xuống GND**. Giữ jumper **JD-VCC/VCC**, cấp **5 V** vào VCC và nối chung GND nguồn 5 V, module và bo STEM. Để trống các cọc tải khi thử lần đầu.
-2. Rút adapter khỏi bo rồi nạp sketch bằng Arduino IDE. Chọn bo **DOIT ESP32 DEVKIT V1** và đúng cổng COM.
-3. Rút USB, cấp adapter cho bo và cấp nguồn 5 V cho module. Bấm **BUTTON 1** để nghe rơ-le đóng, rồi bấm lần nữa để kiểm tra rơ-le nhả.
-4. Ngắt nguồn. Nối cực dương nguồn quạt đến **COM1**, **NO1** đến dây dương quạt và dây âm quạt về cực âm nguồn quạt. Cấp nguồn lại và dùng nguồn đúng điện áp ghi trên quạt.
+| Chân trên bo STEM | Chân trên module rơ-le |
+| --- | --- |
+| GPIO23 | IN1 |
+| 3V3 | VCC |
+| 5V | JD-VCC |
+| GND | GND |
 
-Bài này dùng **tải DC điện áp thấp**. GPIO23 được dùng riêng cho bài thực hành này. Trong dự án Nhà thông minh 3 tầng, GPIO23 là chân TRIG của HC-SR04.
+Bo STEM cấp từ adapter **5 V DC đủ dòng** qua jack **DC POWER**. Giữ các cọc vít K1 trống ở lần thử đầu.
+
+## 2. Nạp code và thử rơ-le
+
+1. Tải [Relay_Quat_DC.ino](Relay_Quat_DC.ino), lưu trong thư mục `Relay_Quat_DC` rồi mở bằng Arduino IDE. Với sơ đồ trên, giữ `RELAY_ACTIVE_LOW = true`.
+2. Rút adapter của bo và tắt nguồn quạt. Cắm cáp USB dữ liệu. Trong Arduino IDE, chọn **DOIT ESP32 DEVKIT V1**, chọn đúng cổng COM rồi bấm **Upload**. Nếu thiếu tên bo, cài gói **esp32 by Espressif Systems** trong Boards Manager.
+3. Rút USB rồi cắm lại adapter. Bấm **BUTTON 1** một lần để K1 đóng và bấm lần nữa để K1 nhả. Chỉ gắn quạt sau khi K1 đóng và nhả đúng.
+
+## 3. Gắn quạt
+
+Ngắt nguồn bo và nguồn quạt rồi đấu cực dương nguồn quạt vào **COM1**, đầu dương của quạt vào **NO1**, đầu âm của quạt về cực âm nguồn quạt. Để trống **NC1**. Dùng quạt DC điện áp thấp và chọn nguồn theo điện áp ghi trên tem quạt.
+
+## Nếu dùng sơ đồ qua transistor NPN
+
+Đổi `RELAY_ACTIVE_LOW` thành `false` trước khi nạp. Theo sơ đồ NPN, nối GPIO23 qua điện trở **1 kΩ** đến B, C đến IN1, E xuống GND và mắc điện trở **10 kΩ** từ B xuống GND. Giữ jumper **JD-VCC/VCC**, cấp **5 V** vào VCC và nối chung GND của bo với module. Phần đấu quạt ở K1 theo bước 3.
+
+GPIO23 trong bài này dùng cho rơ-le. Trong dự án [Nhà thông minh 3 tầng](../SmartHome_3Tang/), chân đó dùng cho TRIG của HC-SR04.
